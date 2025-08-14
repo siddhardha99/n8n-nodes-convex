@@ -1,12 +1,23 @@
-![Banner image](https://user-images.githubusercontent.com/10284570/173569848-c624317f-42b1-45a6-ab09-f0ea3c247648.png)
+# n8n-nodes-convex
 
-# n8n-nodes-starter
+n8n node for Convex database integration. This package provides a comprehensive n8n node that allows you to interact with Convex databases through queries, mutations, and actions.
 
-This repo contains example nodes to help you get started building your own custom integrations for [n8n](https://n8n.io). It includes the node linter and other dependencies.
+## Features
 
-To make your custom node available to the community, you must create it as an npm package, and [submit it to the npm registry](https://docs.npmjs.com/packages-and-modules/contributing-packages-to-the-registry).
-
-If you would like your node to be available on n8n cloud you can also [submit your node for verification](https://docs.n8n.io/integrations/creating-nodes/deploy/submit-community-nodes/).
+- **Query Operations**: Read data from your Convex database
+  - Get single documents by ID
+  - List documents from tables
+  - Execute custom query functions
+- **Mutation Operations**: Write and modify data in your Convex database
+  - Insert new documents
+  - Update existing documents
+  - Delete documents
+  - Execute custom mutation functions
+- **Action Operations**: Call external APIs and services through Convex actions
+  - Execute custom action functions
+- **Authentication**: Support for both public and authenticated functions using JWT tokens
+- **Error Handling**: Built-in retry logic and comprehensive error handling
+- **Type Safety**: Full TypeScript support with proper type definitions
 
 ## Prerequisites
 
@@ -20,29 +31,103 @@ You need the following installed on your development machine:
   ```
 * Recommended: follow n8n's guide to [set up your development environment](https://docs.n8n.io/integrations/creating-nodes/build/node-development-environment/).
 
-## Using this starter
+## Installation
 
-These are the basic steps for working with the starter. For detailed guidance on creating and publishing nodes, refer to the [documentation](https://docs.n8n.io/integrations/creating-nodes/).
+To use this node in your n8n instance:
 
-1. [Generate a new repository](https://github.com/n8n-io/n8n-nodes-starter/generate) from this template repository.
-2. Clone your new repo:
+1. Install via npm:
+   ```bash
+   npm install n8n-nodes-convex
    ```
-   git clone https://github.com/<your organization>/<your-repo-name>.git
-   ```
-3. Run `npm i` to install dependencies.
-4. Open the project in your editor.
-5. Browse the examples in `/nodes` and `/credentials`. Modify the examples, or replace them with your own nodes.
-6. Update the `package.json` to match your details.
-7. Run `npm run lint` to check for errors or `npm run lintfix` to automatically fix errors when possible.
-8. Test your node locally. Refer to [Run your node locally](https://docs.n8n.io/integrations/creating-nodes/test/run-node-locally/) for guidance.
-9. Replace this README with documentation for your node. Use the [README_TEMPLATE](README_TEMPLATE.md) to get started.
-10. Update the LICENSE file to use your details.
-11. [Publish](https://docs.npmjs.com/packages-and-modules/contributing-packages-to-the-registry) your package to npm.
 
-## More information
+2. Restart your n8n instance to load the new node.
 
-Refer to our [documentation on creating nodes](https://docs.n8n.io/integrations/creating-nodes/) for detailed information on building your own nodes.
+## Configuration
+
+### Credentials Setup
+
+1. In n8n, go to **Credentials** and create new **Convex API** credentials
+2. Enter your Convex deployment URL (e.g., `https://your-deployment.convex.cloud`)
+3. Optionally, add an auth token (JWT) if you need to access authenticated functions
+
+### Node Usage
+
+1. Add the **Convex** node to your workflow
+2. Select your credentials
+3. Choose the resource type:
+   - **Query**: For reading data
+   - **Mutation**: For writing/modifying data
+   - **Action**: For calling external APIs
+4. Configure the specific operation and parameters
+
+## Examples
+
+### Query Examples
+
+**Get Document by ID:**
+- Resource: Query
+- Operation: Get Document
+- Table Name: `tasks`
+- Document ID: `j97d2hx9x6s8nz9v4x5m6w7y8z`
+
+**Custom Query:**
+- Resource: Query  
+- Operation: Custom Query
+- Function Name: `api.tasks.listByUser`
+- Arguments: `{"userId": "user123"}`
+
+### Mutation Examples
+
+**Insert Document:**
+- Resource: Mutation
+- Operation: Insert
+- Table Name: `tasks`
+- Document Data: `{"title": "New Task", "completed": false}`
+
+**Custom Mutation:**
+- Resource: Mutation
+- Operation: Custom Mutation
+- Function Name: `api.tasks.markComplete`
+- Arguments: `{"taskId": "j97d2hx9x6s8nz9v4x5m6w7y8z"}`
+
+### Action Examples
+
+**Custom Action:**
+- Resource: Action
+- Operation: Custom Action
+- Function Name: `api.notifications.sendEmail`
+- Arguments: `{"to": "user@example.com", "subject": "Hello", "body": "Message"}`
+
+## Advanced Options
+
+The node includes several advanced configuration options:
+
+- **Timeout**: Configure request timeout (default: 30 seconds)
+- **Retry Count**: Set number of retry attempts on failure (default: 3)
+- **Continue on Fail**: Handle errors gracefully without stopping the workflow
+
+## Requirements
+
+- Convex deployment with accessible functions
+- n8n version 1.0.0 or higher
+- Node.js 20+ (for development)
+
+## Development
+
+To contribute to this node:
+
+1. Clone the repository
+2. Install dependencies: `npm install`
+3. Build the project: `npm run build`
+4. Run linting: `npm run lint`
+
+## Support
+
+For issues and questions:
+- [GitHub Issues](https://github.com/siddhardha99/n8n-nodes-convex/issues)
+- [Convex Documentation](https://docs.convex.dev)
+- [n8n Community](https://community.n8n.io)
 
 ## License
 
-[MIT](https://github.com/n8n-io/n8n-nodes-starter/blob/master/LICENSE.md)
+[MIT](LICENSE)
